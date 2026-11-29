@@ -12,9 +12,20 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const storage = getStorage(app);
+const hasConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+let app = null;
+let auth = null;
+let db = null;
+let storage = null;
+
+if (hasConfig) {
+  app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  storage = getStorage(app);
+} else {
+  console.warn('Firebase config is missing. Running with default portfolio data.');
+}
 
 export { app, auth, db, storage };

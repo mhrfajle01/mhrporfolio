@@ -31,6 +31,7 @@ export const COLLECTIONS = {
 };
 
 export async function getAllDocs(collectionName, sortField = 'createdAt', sortDir = 'desc') {
+  if (!db) return [];
   const ref = collection(db, collectionName);
   const q = sortField ? query(ref, orderBy(sortField, sortDir)) : ref;
   const snap = await getDocs(q);
@@ -38,6 +39,7 @@ export async function getAllDocs(collectionName, sortField = 'createdAt', sortDi
 }
 
 export async function getPublishedDocs(collectionName, sortField = 'createdAt', sortDir = 'desc') {
+  if (!db) return [];
   const ref = collection(db, collectionName);
   const q = query(ref, where('published', '==', true), orderBy(sortField, sortDir));
   const snap = await getDocs(q);
@@ -45,12 +47,14 @@ export async function getPublishedDocs(collectionName, sortField = 'createdAt', 
 }
 
 export async function getDocById(collectionName, id) {
+  if (!db) return null;
   const ref = doc(db, collectionName, id);
   const snap = await getDoc(ref);
   return snap.exists() ? { id: snap.id, ...snap.data() } : null;
 }
 
 export async function getDocBySlug(collectionName, slug) {
+  if (!db) return null;
   const ref = collection(db, collectionName);
   const q = query(ref, where('slug', '==', slug), where('published', '==', true));
   const snap = await getDocs(q);
@@ -60,6 +64,7 @@ export async function getDocBySlug(collectionName, slug) {
 }
 
 export async function createDoc(collectionName, data) {
+  if (!db) throw new Error('Firebase is not configured');
   const ref = collection(db, collectionName);
   const payload = {
     ...data,
@@ -71,6 +76,7 @@ export async function createDoc(collectionName, data) {
 }
 
 export async function upsertDoc(collectionName, id, data) {
+  if (!db) throw new Error('Firebase is not configured');
   const ref = doc(db, collectionName, id);
   const payload = {
     ...data,
@@ -81,6 +87,7 @@ export async function upsertDoc(collectionName, id, data) {
 }
 
 export async function updateDocById(collectionName, id, data) {
+  if (!db) throw new Error('Firebase is not configured');
   const ref = doc(db, collectionName, id);
   await updateDoc(ref, {
     ...data,
@@ -89,11 +96,13 @@ export async function updateDocById(collectionName, id, data) {
 }
 
 export async function deleteDocById(collectionName, id) {
+  if (!db) throw new Error('Firebase is not configured');
   const ref = doc(db, collectionName, id);
   await deleteDoc(ref);
 }
 
 export function subscribeToCollection(collectionName, callback, sortField = 'createdAt', sortDir = 'desc') {
+  if (!db) { callback([]); return () => {}; }
   const ref = collection(db, collectionName);
   const q = sortField ? query(ref, orderBy(sortField, sortDir)) : ref;
   return onSnapshot(q, (snap) => {

@@ -92,5 +92,10 @@ export async function checkAdminRole(uid) {
 }
 
 export function subscribeAuth(callback) {
+  if (!auth) {
+    // No Firebase auth configured – treat as "no user logged in"
+    callback(null);
+    return () => {};
+  }
   return onAuthStateChanged(auth, callback);
 }
