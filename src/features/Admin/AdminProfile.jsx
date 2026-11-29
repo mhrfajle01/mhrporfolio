@@ -100,6 +100,44 @@ export default function AdminProfile() {
           <label>Availability Text</label>
           <input className="admin-input" value={form.availability || ''} onChange={(e) => setForm({ ...form, availability: e.target.value })} />
         </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+          <div>
+            <label>GitHub URL</label>
+            <input
+              className="admin-input"
+              placeholder="https://github.com/username"
+              value={form.socials?.github || ''}
+              onChange={(e) => setForm({ ...form, socials: { ...form.socials, github: e.target.value } })}
+            />
+          </div>
+          <div>
+            <label>LinkedIn URL</label>
+            <input
+              className="admin-input"
+              placeholder="https://linkedin.com/in/username"
+              value={form.socials?.linkedin || ''}
+              onChange={(e) => setForm({ ...form, socials: { ...form.socials, linkedin: e.target.value } })}
+            />
+          </div>
+          <div>
+            <label>Twitter / X URL</label>
+            <input
+              className="admin-input"
+              placeholder="https://x.com/username"
+              value={form.socials?.twitter || ''}
+              onChange={(e) => setForm({ ...form, socials: { ...form.socials, twitter: e.target.value } })}
+            />
+          </div>
+          <div>
+            <label>Website URL</label>
+            <input
+              className="admin-input"
+              placeholder="https://yourwebsite.com"
+              value={form.socials?.website || ''}
+              onChange={(e) => setForm({ ...form, socials: { ...form.socials, website: e.target.value } })}
+            />
+          </div>
+        </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <input type="checkbox" checked={!!form.isAvailable} onChange={(e) => setForm({ ...form, isAvailable: e.target.checked })} />
           Show availability badge
