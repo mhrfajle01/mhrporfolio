@@ -1,0 +1,131 @@
+import { COLLECTIONS } from '../../services/firebase/firestoreService';
+
+export const ADMIN_CONFIGS = {
+  projects: {
+    title: 'Projects Management',
+    collectionName: COLLECTIONS.PROJECTS,
+    columns: [
+      { key: 'title', label: 'Title' },
+      { key: 'category', label: 'Category' },
+      { key: 'featured', label: 'Featured' },
+      { key: 'published', label: 'Published' },
+    ],
+    fields: [
+      { name: 'title', label: 'Project Title', required: true },
+      { name: 'category', label: 'Category (e.g. Web App, CLI, Mobile)' },
+      { name: 'shortDescription', label: 'Short Description', type: 'textarea', rows: 2, required: true },
+      { name: 'fullDescription', label: 'Full Description', type: 'textarea', rows: 4 },
+      { name: 'technologies', label: 'Technologies (comma-separated)', type: 'tags' },
+      { name: 'imageUrl', label: 'Cover Image URL' },
+      { name: 'githubUrl', label: 'GitHub Repository URL' },
+      { name: 'liveUrl', label: 'Live Demo URL' },
+      { name: 'challenges', label: 'Challenges', type: 'textarea', rows: 2 },
+      { name: 'solutions', label: 'Solutions', type: 'textarea', rows: 2 },
+      { name: 'featured', label: 'Featured on Home Page', type: 'checkbox' },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+    ],
+  },
+  skills: {
+    title: 'Skills Management',
+    collectionName: COLLECTIONS.SKILLS,
+    sortField: 'order',
+    columns: [
+      { key: 'name', label: 'Skill' },
+      { key: 'category', label: 'Category' },
+      { key: 'proficiency', label: 'Proficiency (%)' },
+      { key: 'order', label: 'Order' },
+    ],
+    fields: [
+      { name: 'name', label: 'Skill Name', required: true },
+      { name: 'category', label: 'Category (e.g. Frontend, Backend, Database, Tools)', required: true },
+      { name: 'proficiency', label: 'Proficiency (0-100)', type: 'number', defaultValue: 80 },
+      { name: 'order', label: 'Display Order', type: 'number', defaultValue: 1 },
+    ],
+  },
+  experience: {
+    title: 'Experience Management',
+    collectionName: COLLECTIONS.EXPERIENCES,
+    sortField: 'startDate',
+    columns: [
+      { key: 'jobTitle', label: 'Job Title' },
+      { key: 'company', label: 'Company' },
+      { key: 'startDate', label: 'Start' },
+      { key: 'endDate', label: 'End' },
+    ],
+    fields: [
+      { name: 'jobTitle', label: 'Job Title', required: true },
+      { name: 'company', label: 'Company', required: true },
+      { name: 'startDate', label: 'Start Date (e.g. 2022-01)', required: true },
+      { name: 'endDate', label: 'End Date (leave blank for Present)' },
+      { name: 'description', label: 'Role Description', type: 'textarea', rows: 3 },
+      { name: 'achievements', label: 'Achievements (comma-separated)', type: 'tags' },
+    ],
+  },
+  education: {
+    title: 'Education Management',
+    collectionName: COLLECTIONS.EDUCATION,
+    sortField: 'startDate',
+    columns: [
+      { key: 'degree', label: 'Degree' },
+      { key: 'institution', label: 'Institution' },
+      { key: 'startDate', label: 'Start' },
+      { key: 'endDate', label: 'End' },
+    ],
+    fields: [
+      { name: 'degree', label: 'Degree', required: true },
+      { name: 'institution', label: 'Institution', required: true },
+      { name: 'department', label: 'Department' },
+      { name: 'startDate', label: 'Start Year', required: true },
+      { name: 'endDate', label: 'End Year' },
+      { name: 'achievements', label: 'Academic Achievements', type: 'textarea', rows: 2 },
+    ],
+  },
+  services: {
+    title: 'Services Management',
+    collectionName: COLLECTIONS.SERVICES,
+    columns: [
+      { key: 'title', label: 'Service Title' },
+    ],
+    fields: [
+      { name: 'title', label: 'Service Title', required: true },
+      { name: 'description', label: 'Description', type: 'textarea', rows: 3, required: true },
+      { name: 'features', label: 'Features (comma-separated)', type: 'tags' },
+    ],
+  },
+  testimonials: {
+    title: 'Testimonials Management',
+    collectionName: COLLECTIONS.TESTIMONIALS,
+    columns: [
+      { key: 'clientName', label: 'Client' },
+      { key: 'designation', label: 'Designation' },
+      { key: 'rating', label: 'Rating' },
+      { key: 'published', label: 'Published' },
+    ],
+    fields: [
+      { name: 'clientName', label: 'Client Name', required: true },
+      { name: 'designation', label: 'Designation / Company', required: true },
+      { name: 'feedback', label: 'Feedback', type: 'textarea', rows: 3, required: true },
+      { name: 'rating', label: 'Rating (1-5)', type: 'number', defaultValue: 5 },
+      { name: 'imageUrl', label: 'Client Avatar URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+    ],
+  },
+  blog: {
+    title: 'Blog Management',
+    collectionName: COLLECTIONS.BLOGS,
+    columns: [
+      { key: 'title', label: 'Title' },
+      { key: 'category', label: 'Category' },
+      { key: 'published', label: 'Published' },
+    ],
+    fields: [
+      { name: 'title', label: 'Article Title', required: true },
+      { name: 'slug', label: 'URL Slug (auto-generated if blank)' },
+      { name: 'category', label: 'Category' },
+      { name: 'excerpt', label: 'Short Excerpt', type: 'textarea', rows: 2, required: true },
+      { name: 'content', label: 'Article Content', type: 'textarea', rows: 8, required: true },
+      { name: 'coverImage', label: 'Cover Image URL' },
+      { name: 'published', label: 'Published', type: 'checkbox' },
+    ],
+  },
+};
