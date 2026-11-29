@@ -22,9 +22,25 @@ export default function About() {
             <p style={{ color: 'var(--text-muted)' }}>{profile.careerGoals}</p>
           </div>
           {profile.resumeUrl && profile.resumeUrl !== '#' && (
-            <div>
-              <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                <Download size={16} /> Download Resume
+            <div style={{ display: 'inline-flex', alignItems: 'stretch' }}>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+                style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+              >
+                View Resume
+              </a>
+              <a
+                href={profile.resumeUrl}
+                download="Resume.pdf"
+                className="btn btn-primary"
+                title="Download Resume PDF"
+                aria-label="Download Resume PDF"
+                style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderLeft: '1px solid rgba(255,255,255,0.25)', paddingInline: '0.8rem' }}
+              >
+                <Download size={16} />
               </a>
             </div>
           )}

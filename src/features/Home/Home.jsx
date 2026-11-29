@@ -60,10 +60,27 @@ export default function Home() {
               Get in Touch
             </Link>
             {profile.resumeUrl && profile.resumeUrl !== '#' && (
-              <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
-                <Download size={16} />
-                Resume
-              </a>
+              <div style={{ display: 'inline-flex', alignItems: 'stretch' }}>
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline"
+                  style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                >
+                  View Resume
+                </a>
+                <a
+                  href={profile.resumeUrl}
+                  download="Resume.pdf"
+                  className="btn btn-outline"
+                  title="Download Resume PDF"
+                  aria-label="Download Resume PDF"
+                  style={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderLeft: 'none', paddingInline: '0.75rem' }}
+                >
+                  <Download size={16} />
+                </a>
+              </div>
             )}
             <Link to="/projects" className="btn btn-outline">
               View Work <ArrowRight size={16} />

@@ -52,8 +52,39 @@ export default function AdminProfile() {
           <input className="admin-input" value={form.profileImageUrl || ''} onChange={(e) => setForm({ ...form, profileImageUrl: e.target.value })} />
         </div>
         <div>
-          <label>Resume URL</label>
-          <input className="admin-input" value={form.resumeUrl || ''} onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })} />
+          <label>Resume PDF (Upload &lt; 700 KB or paste URL)</label>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
+            <input
+              type="file"
+              accept="application/pdf"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (file.size > 700 * 1024) {
+                  alert('PDF must be under 700 KB for direct upload. For larger files, paste a Google Drive or GitHub URL below.');
+                  return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => setForm((prev) => ({ ...prev, resumeUrl: reader.result }));
+                reader.readAsDataURL(file);
+              }}
+            />
+            {form.resumeUrl && (
+              <button
+                type="button"
+                className="admin-btn admin-btn-danger"
+                onClick={() => setForm((prev) => ({ ...prev, resumeUrl: '' }))}
+              >
+                Remove
+              </button>
+            )}
+          </div>
+          <input
+            className="admin-input"
+            placeholder="https://... or uploaded PDF data"
+            value={form.resumeUrl?.startsWith('data:') ? 'Uploaded PDF ready (click Save Profile)' : form.resumeUrl || ''}
+            onChange={(e) => setForm({ ...form, resumeUrl: e.target.value })}
+          />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>

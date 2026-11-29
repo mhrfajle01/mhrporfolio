@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { useCollection } from '../../hooks/useCollection';
 import { createDoc, updateDocById, deleteDocById } from '../../services/firebase/firestoreService';
 import { slugify } from '../../utils/formatters';
+import ConfirmModal from '../../components/ConfirmModal';
 
 export default function AdminCrudManager({ title, collectionName, fields, columns, sortField = 'createdAt' }) {
   const { data: items, loading, refetch } = useCollection(collectionName, { sortField, sortDir: 'desc' });
@@ -10,6 +11,14 @@ export default function AdminCrudManager({ title, collectionName, fields, column
   const [form, setForm] = useState({});
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const openNew = () => {
     const initial = {};
@@ -62,10 +71,19 @@ export default function AdminCrudManager({ title, collectionName, fields, column
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this item?')) return;
-    await deleteDocById(collectionName, id);
-    refetch();
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await deleteDocById(collectionName, deleteTarget.id);
+      await refetch();
+      showToast('Item deleted');
+      setDeleteTarget(null);
+    } catch (err) {
+      showToast(err.message || 'Delete failed', 'error');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -150,7 +168,7 @@ export default function AdminCrudManager({ title, collectionName, fields, column
                   ))}
                   <td style={{ textAlign: 'right', display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
                     <button className="admin-btn" onClick={() => openEdit(item)}><Pencil size={14} /></button>
-                    <button className="admin-btn admin-btn-danger" onClick={() => handleDelete(item.id)}><Trash2 size={14} /></button>
+                    <button className="admin-btn admin-btn-danger" onClick={() => setDeleteTarget(item)}><Trash2 size={14} /></button>
                   </td>
                 </tr>
               ))}
@@ -158,6 +176,20 @@ export default function AdminCrudManager({ title, collectionName, fields, column
           </table>
         )}
       </div>
+      <ConfirmModal
+        open={Boolean(deleteTarget)}
+        title={`Delete ${title.replace(/s$/, '')}?`}
+        message={`Are you sure you want to delete "${deleteTarget?.title || deleteTarget?.name || 'this item'}"? This action cannot be undone.`}
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+
+      {toast && (
+        <div className={`admin-toast ${toast.type}`} role="status">
+          {toast.message}
+        </div>
+      )}
     </div>
   );
 }
