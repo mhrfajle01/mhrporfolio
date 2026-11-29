@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { Menu, X, Lock } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import PageTransition from '../animations/PageTransition';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -14,8 +15,12 @@ const NAV_ITEMS = [
 ];
 
 export default function PublicLayout() {
-  const { settings, profile } = usePortfolio();
+  const { settings, profile, loading } = usePortfolio();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  if (loading) {
+    return <div style={{ minHeight: '100vh' }} />;
+  }
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -50,7 +55,9 @@ export default function PublicLayout() {
       </header>
 
       <main style={{ flex: 1 }}>
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </main>
 
       <footer className="pub-footer">
@@ -58,7 +65,7 @@ export default function PublicLayout() {
           <div>
             <strong>{profile.name}</strong> — {settings.footerText}
           </div>
-          <div style={{ display: 'flex', gap: '1.25rem' }}>
+          <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
             <Link to="/services">Services</Link>
             <Link to="/education">Education</Link>
             <Link to="/testimonials">Testimonials</Link>

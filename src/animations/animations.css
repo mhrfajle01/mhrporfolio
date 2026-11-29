@@ -1,0 +1,64 @@
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-page {
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade-in {
+  animation: fadeIn 0.25s ease both;
+}
+
+.anim-stagger {
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.anim-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.anim-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.anim-btn {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.anim-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-page,
+  .anim-fade-in,
+  .anim-stagger {
+    animation: none !important;
+  }
+  .anim-card-hover,
+  .anim-btn {
+    transition: none !important;
+  }
+  .anim-card-hover:hover,
+  .anim-btn:active {
+    transform: none !important;
+  }
+}

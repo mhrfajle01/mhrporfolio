@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { NavLink, Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   User,
@@ -13,6 +14,8 @@ import {
   Settings,
   LogOut,
   ExternalLink,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -33,6 +36,18 @@ const ADMIN_LINKS = [
 export default function AdminLayout() {
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const currentLabel =
+    ADMIN_LINKS.find((item) => (item.end ? pathname === item.to : pathname.startsWith(item.to)))?.label || 'Overview';
+
+  useEffect(() => {
+    document.body.style.overflow = sidebarOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [sidebarOpen]);
 
   const handleLogout = async () => {
     await logout();
@@ -41,7 +56,32 @@ export default function AdminLayout() {
 
   return (
     <div className="admin-shell">
-      <aside className="admin-sidebar">
+      <div className="admin-mobile-bar">
+        <div className="admin-mobile-title">
+          DevFolio <span>/ {currentLabel}</span>
+        </div>
+        <button
+          className="admin-menu-btn"
+          onClick={() => setSidebarOpen((o) => !o)}
+          aria-label="Toggle admin menu"
+        >
+          {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {sidebarOpen && <div className="admin-backdrop" onClick={() => setSidebarOpen(false)} />}
+
+      <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="admin-drawer-header">
+          <span className="admin-brand" style={{ display: 'block', marginBottom: 0 }}>DevFolio CMS</span>
+          <button
+            className="admin-menu-btn"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close admin menu"
+          >
+            <X size={18} />
+          </button>
+        </div>
         <div className="admin-brand">DevFolio CMS</div>
         {ADMIN_LINKS.map((item) => {
           const Icon = item.icon;
@@ -50,6 +90,7 @@ export default function AdminLayout() {
               key={item.to}
               to={item.to}
               end={item.end}
+              onClick={() => setSidebarOpen(false)}
               className={({ isActive }) => `admin-nav-link ${isActive ? 'active' : ''}`}
             >
               <Icon size={16} />

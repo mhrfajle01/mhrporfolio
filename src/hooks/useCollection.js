@@ -10,9 +10,17 @@ export function useCollection(collectionName, { publishedOnly = false, sortField
     setLoading(true);
     setError(null);
     try {
-      const items = publishedOnly
-        ? await getPublishedDocs(collectionName, sortField, sortDir)
-        : await getAllDocs(collectionName, sortField, sortDir);
+      let items;
+      if (publishedOnly) {
+        try {
+          items = await getPublishedDocs(collectionName, sortField, sortDir);
+        } catch {
+          const all = await getAllDocs(collectionName, sortField, sortDir);
+          items = all.filter((item) => item.published === true);
+        }
+      } else {
+        items = await getAllDocs(collectionName, sortField, sortDir);
+      }
       setData(items);
     } catch (err) {
       setError(err.message || 'Failed to load data');
