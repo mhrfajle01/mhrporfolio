@@ -1,8 +1,18 @@
 import { useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { Menu, X, Lock } from 'lucide-react';
+import { Menu, X, Lock, Terminal, Code2, Cpu, Sparkles, Laptop } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useLanguage } from '../context/LanguageContext';
 import PageTransition from '../animations/PageTransition';
+import ThemeToggle from '../components/ThemeToggle';
+
+const LOGO_ICONS = {
+  Terminal,
+  Code2,
+  Cpu,
+  Sparkles,
+  Laptop,
+};
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -16,6 +26,7 @@ const NAV_ITEMS = [
 
 export default function PublicLayout() {
   const { settings, profile, loading } = usePortfolio();
+  const { lang, toggleLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   if (loading) {
@@ -23,21 +34,51 @@ export default function PublicLayout() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg)', color: 'var(--text)' }}>
       <header className="pub-header">
         <div className="container pub-nav">
-          <Link to="/" className="pub-logo">
-            {settings.logoText || 'DevFolio'}
-            <span>.</span>
+          <Link to="/" className="pub-logo" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+            {settings.logoType === 'image' && settings.logoImageUrl ? (
+              <img
+                src={settings.logoImageUrl}
+                alt={settings.siteTitle || 'Logo'}
+                style={{ maxHeight: '34px', maxWidth: '140px', objectFit: 'contain' }}
+              />
+            ) : settings.logoType === 'icon' ? (
+              <>
+                {(() => {
+                  const IconComp = LOGO_ICONS[settings.logoIcon] || Terminal;
+                  return <IconComp size={22} style={{ color: 'var(--accent)' }} />;
+                })()}
+                <span>{settings.logoText || 'DevFolio'}</span>
+              </>
+            ) : (
+              <>
+                {settings.logoText || 'DevFolio'}
+                <span>.</span>
+              </>
+            )}
           </Link>
 
-          <button
-            className="pub-menu-btn"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <button
+              onClick={toggleLang}
+              className="theme-toggle"
+              aria-label="Toggle language"
+              title="Switch language (EN / বাংলা)"
+              style={{ fontSize: '0.78rem', fontWeight: 600, padding: '0.35rem 0.6rem' }}
+            >
+              {lang === 'en' ? 'বাং' : 'EN'}
+            </button>
+            <ThemeToggle size={18} />
+            <button
+              className="pub-menu-btn"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Toggle navigation"
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
 
           <nav className={`pub-links ${menuOpen ? 'open' : ''}`}>
             {NAV_ITEMS.map((item) => (

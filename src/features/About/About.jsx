@@ -1,10 +1,12 @@
 import { Download, MapPin, Mail } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useCollection } from '../../hooks/useCollection';
 import { COLLECTIONS } from '../../services/firebase/firestoreService';
 
 export default function About() {
   const { profile } = usePortfolio();
+  const { t } = useLanguage();
   const { data: education } = useCollection(COLLECTIONS.EDUCATION, { sortField: 'startDate', sortDir: 'desc' });
 
   return (
@@ -16,7 +18,7 @@ export default function About() {
 
       <div className="grid-2" style={{ alignItems: 'start', gap: '3rem' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8 }}>{profile.bio}</p>
+          <p style={{ fontSize: '1.1rem', lineHeight: 1.8 }}>{t(profile.bio, profile.bio_bn)}</p>
           <div>
             <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Career Focus</h2>
             <p style={{ color: 'var(--text-muted)' }}>{profile.careerGoals}</p>

@@ -34,7 +34,10 @@ export const DEFAULT_PROFILE = {
 
 export const DEFAULT_SETTINGS = {
   siteTitle: 'DevFolio',
+  logoType: 'text', // 'text' | 'image' | 'icon'
   logoText: 'AM.',
+  logoImageUrl: '',
+  logoIcon: 'Terminal',
   footerText: 'Crafted with care. Powered by React & Cloud Firestore.',
   seoDescription: 'Personal developer portfolio and technical writing.',
   accentColor: '#d97757',

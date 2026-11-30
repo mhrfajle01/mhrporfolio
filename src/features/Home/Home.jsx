@@ -2,15 +2,18 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Github, Linkedin, Twitter, Globe, Mail } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { useCollection } from '../../hooks/useCollection';
 import { COLLECTIONS } from '../../services/firebase/firestoreService';
 
 export default function Home() {
   const { profile } = usePortfolio();
+  const { lang, t } = useLanguage();
   const { data: projects } = useCollection(COLLECTIONS.PROJECTS, { publishedOnly: true });
   const { data: skills } = useCollection(COLLECTIONS.SKILLS, { sortField: 'order', sortDir: 'asc' });
 
-  const roles = profile.typingRoles?.length ? profile.typingRoles : [profile.title];
+  const activeRoles = lang === 'bn' && profile.typingRoles_bn?.length ? profile.typingRoles_bn : profile.typingRoles;
+  const roles = activeRoles?.length ? activeRoles : [t(profile.title, profile.title_bn)];
   const [roleIdx, setRoleIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -47,12 +50,12 @@ export default function Home() {
               <span>{profile.availability}</span>
             </div>
           )}
-          <h1 className="display-title">{profile.name}</h1>
+          <h1 className="display-title">{t(profile.name, profile.name_bn)}</h1>
           <div className="hero-typing">
             {roles[roleIdx]?.slice(0, charIdx)}
             <span style={{ opacity: 0.6 }}>|</span>
           </div>
-          <p className="lead">{profile.shortIntro}</p>
+          <p className="lead">{t(profile.shortIntro, profile.shortIntro_bn)}</p>
 
           <div className="hero-actions">
             <Link to="/contact" className="btn btn-primary">

@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 
 const ADMIN_LINKS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -60,13 +61,16 @@ export default function AdminLayout() {
         <div className="admin-mobile-title">
           DevFolio <span>/ {currentLabel}</span>
         </div>
-        <button
-          className="admin-menu-btn"
-          onClick={() => setSidebarOpen((o) => !o)}
-          aria-label="Toggle admin menu"
-        >
-          {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <ThemeToggle size={18} />
+          <button
+            className="admin-menu-btn"
+            onClick={() => setSidebarOpen((o) => !o)}
+            aria-label="Toggle admin menu"
+          >
+            {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {sidebarOpen && <div className="admin-backdrop" onClick={() => setSidebarOpen(false)} />}
@@ -99,7 +103,11 @@ export default function AdminLayout() {
           );
         })}
 
-        <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+        <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--admin-border)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.35rem 0.75rem' }}>
+            <span style={{ fontSize: '0.85rem', color: 'var(--admin-text-muted)' }}>Theme</span>
+            <ThemeToggle size={16} />
+          </div>
           <Link to="/" className="admin-nav-link" target="_blank" rel="noreferrer">
             <ExternalLink size={16} />
             <span>View Public Site</span>

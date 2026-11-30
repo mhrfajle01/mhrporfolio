@@ -1,0 +1,84 @@
+/* ===== DARK THEME (default) ===== */
+:root {
+  --bg: #0d0e11;
+  --surface: #14161b;
+  --surface-2: #1b1e25;
+  --border: #262932;
+  --text: #f4f3ef;
+  --text-muted: #9ca3af;
+  --accent: #d97757;
+  --accent-hover: #e4896b;
+  --card-bg: #14161b;
+  --card-border: #262932;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --input-bg: #0d0e11;
+  --input-border: #262932;
+  --input-text: #f4f3ef;
+  --btn-bg: #1b1e25;
+  --btn-text: #f4f3ef;
+  --btn-primary-bg: #d97757;
+  --btn-primary-text: #ffffff;
+  --header-bg: rgba(13, 14, 17, 0.85);
+  --footer-bg: #14161b;
+  --backdrop-bg: rgba(0, 0, 0, 0.5);
+  --admin-bg: #0d0e11;
+  --admin-surface: #14161b;
+  --admin-border: #262932;
+  --admin-text: #f4f3ef;
+  --admin-text-muted: #9ca3af;
+  --admin-input-bg: #0d0e11;
+  --admin-input-border: #262932;
+  --admin-btn-bg: #1b1e25;
+  --admin-btn-primary-bg: #d97757;
+  --admin-btn-primary-text: #ffffff;
+  --admin-active-bg: #1b1e25;
+  --admin-sidebar-bg: #14161b;
+}
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #c2410c;
+  --accent-hover: #d97757;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-shadow: rgba(0, 0, 0, 0.06);
+  --input-bg: #f8fafc;
+  --input-border: #cbd5e1;
+  --input-text: #0f172a;
+  --btn-bg: #f1f5f9;
+  --btn-text: #0f172a;
+  --btn-primary-bg: #c2410c;
+  --btn-primary-text: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --footer-bg: #f8fafc;
+  --backdrop-bg: rgba(15, 23, 42, 0.4);
+  --admin-bg: #f1f5f9;
+  --admin-surface: #ffffff;
+  --admin-border: #e2e8f0;
+  --admin-text: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-input-bg: #ffffff;
+  --admin-input-border: #cbd5e1;
+  --admin-btn-bg: #f8fafc;
+  --admin-btn-primary-bg: #0f172a;
+  --admin-btn-primary-text: #ffffff;
+  --admin-active-bg: #e2e8f0;
+  --admin-sidebar-bg: #ffffff;
+}
+
+/* Smooth theme transition */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent flash on first load */
+body.no-transition,
+body.no-transition * {
+  transition: none !important;
+}
