@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { COLLECTIONS, upsertDoc } from '../../services/firebase/firestoreService';
 import { User, FileText, Share2, Globe, Github, Linkedin, Twitter, CheckCircle2, AlertCircle, Upload, Trash2, Plus, Sparkles } from 'lucide-react';
+import RichTextEditor from '../../components/RichTextEditor';
 
 export default function AdminProfile() {
   const { profile, refreshSiteData } = usePortfolio();
@@ -367,22 +368,29 @@ export default function AdminProfile() {
               <>
                 <div>
                   <label className="admin-label">Short Intro (Hero Section - English)</label>
-                  <textarea
-                    rows={2}
-                    className="admin-textarea"
+                  <RichTextEditor
                     value={form.shortIntro || ''}
-                    onChange={(e) => setForm({ ...form, shortIntro: e.target.value })}
-                    placeholder="A brief 1-2 sentence hook for the homepage hero..."
+                    onChange={(val) => setForm({ ...form, shortIntro: val })}
+                    minHeight="70px"
+                    placeholder="Brief 1-2 sentence hook..."
                   />
                 </div>
                 <div>
                   <label className="admin-label">Full Biography (About Page - English)</label>
-                  <textarea
-                    rows={4}
-                    className="admin-textarea"
+                  <RichTextEditor
                     value={form.bio || ''}
-                    onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                    placeholder="Detailed background and summary for your About section..."
+                    onChange={(val) => setForm({ ...form, bio: val })}
+                    minHeight="120px"
+                    placeholder="Detailed background and engineering story..."
+                  />
+                </div>
+                <div>
+                  <label className="admin-label">Career Focus / Objective (English)</label>
+                  <RichTextEditor
+                    value={form.careerGoals || ''}
+                    onChange={(val) => setForm({ ...form, careerGoals: val })}
+                    minHeight="80px"
+                    placeholder="Focused on building resilient, scalable software..."
                   />
                 </div>
               </>
@@ -390,22 +398,29 @@ export default function AdminProfile() {
               <>
                 <div>
                   <label className="admin-label">সংক্ষিপ্ত পরিচিতি (হিরো সেকশন - বাংলা)</label>
-                  <textarea
-                    rows={2}
-                    className="admin-textarea"
+                  <RichTextEditor
                     value={form.shortIntro_bn || ''}
-                    onChange={(e) => setForm({ ...form, shortIntro_bn: e.target.value })}
-                    placeholder="ওয়েবসাইটের হোমপেজের হিরো সেকশনের জন্য ১-২ লাইনের পরিচিতি..."
+                    onChange={(val) => setForm({ ...form, shortIntro_bn: val })}
+                    minHeight="70px"
+                    placeholder="হিরো সেকশনের জন্য ১-২ লাইনের পরিচিতি..."
                   />
                 </div>
                 <div>
                   <label className="admin-label">পূর্ণাঙ্গ জীবনবৃত্তান্ত (অ্যাবাউট পেজ - বাংলা)</label>
-                  <textarea
-                    rows={4}
-                    className="admin-textarea"
+                  <RichTextEditor
                     value={form.bio_bn || ''}
-                    onChange={(e) => setForm({ ...form, bio_bn: e.target.value })}
-                    placeholder="আপনার কাজের অভিজ্ঞতা এবং দর্শন বিস্তারিতভাবে লিখুন..."
+                    onChange={(val) => setForm({ ...form, bio_bn: val })}
+                    minHeight="120px"
+                    placeholder="আপনার কাজের অভিজ্ঞতা বিস্তারিতভাবে লিখুন..."
+                  />
+                </div>
+                <div>
+                  <label className="admin-label">ক্যারিয়ার ফোকাস / উদ্দেশ্য (বাংলা)</label>
+                  <RichTextEditor
+                    value={form.careerGoals_bn || ''}
+                    onChange={(val) => setForm({ ...form, careerGoals_bn: val })}
+                    minHeight="80px"
+                    placeholder="যেমন: আধুনিক ও স্কেলেবল সফটওয়্যার সমাধান তৈরিতে নিবেদিত..."
                   />
                 </div>
               </>

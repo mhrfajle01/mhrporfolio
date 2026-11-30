@@ -104,12 +104,12 @@ export default function PublicLayout() {
       <footer className="pub-footer">
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <strong>{profile.name}</strong> — {settings.footerText}
+            <strong>{t(profile.name, profile.name_bn)}</strong> — {t(settings.footerText, settings.footerText_bn)}
           </div>
           <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <Link to="/services">Services</Link>
-            <Link to="/education">Education</Link>
-            <Link to="/testimonials">Testimonials</Link>
+            <Link to="/services">{t('Services', 'সার্ভিসেস')}</Link>
+            <Link to="/education">{t('Education', 'শিক্ষা')}</Link>
+            <Link to="/testimonials">{t('Testimonials', 'টেস্টিমোনিয়াল')}</Link>
             <Link to="/admin" title="Admin CMS" aria-label="Admin CMS" style={{ display: 'inline-flex', alignItems: 'center' }}>
               <Lock size={15} />
             </Link>

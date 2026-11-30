@@ -201,7 +201,7 @@ export default function AdminSettings() {
               />
             </div>
             <div>
-              <label className="admin-label">Footer Copyright / Text</label>
+              <label className="admin-label">Footer Copyright (English)</label>
               <input
                 className="admin-input"
                 value={form.footerText || ''}
@@ -209,6 +209,16 @@ export default function AdminSettings() {
                 placeholder="Crafted with care..."
               />
             </div>
+          </div>
+
+          <div style={{ marginBottom: '1rem' }}>
+            <label className="admin-label">ফুটার টেক্সট / কপিরাইট (বাংলা)</label>
+            <input
+              className="admin-input"
+              value={form.footerText_bn || ''}
+              onChange={(e) => setForm({ ...form, footerText_bn: e.target.value })}
+              placeholder="যেমন: যত্নসহকারে নির্মিত। স্বত্ব সংরক্ষিত..."
+            />
           </div>
 
           <div>

@@ -18,11 +18,23 @@ export default function About() {
 
       <div className="grid-2" style={{ alignItems: 'start', gap: '3rem' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <p style={{ fontSize: '1.1rem', lineHeight: 1.8 }}>{t(profile.bio, profile.bio_bn)}</p>
-          <div>
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Career Focus</h2>
-            <p style={{ color: 'var(--text-muted)' }}>{profile.careerGoals}</p>
-          </div>
+          <div
+            className="rich-text-content"
+            style={{ fontSize: '1.1rem', lineHeight: 1.8 }}
+            dangerouslySetInnerHTML={{ __html: t(profile.bio, profile.bio_bn) }}
+          />
+          {(profile.careerGoals || profile.careerGoals_bn) && (
+            <div>
+              <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>
+                {t('Career Focus', 'ক্যারিয়ার ফোকাস ও লক্ষ্য')}
+              </h2>
+              <div
+                className="rich-text-content"
+                style={{ color: 'var(--text-muted)' }}
+                dangerouslySetInnerHTML={{ __html: t(profile.careerGoals, profile.careerGoals_bn) }}
+              />
+            </div>
+          )}
           {profile.resumeUrl && profile.resumeUrl !== '#' && (
             <div style={{ display: 'inline-flex', alignItems: 'stretch' }}>
               <a

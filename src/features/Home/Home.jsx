@@ -55,7 +55,10 @@ export default function Home() {
             {roles[roleIdx]?.slice(0, charIdx)}
             <span style={{ opacity: 0.6 }}>|</span>
           </div>
-          <p className="lead">{t(profile.shortIntro, profile.shortIntro_bn)}</p>
+          <div
+            className="lead rich-text-content"
+            dangerouslySetInnerHTML={{ __html: t(profile.shortIntro, profile.shortIntro_bn) }}
+          />
 
           <div className="hero-actions">
             <Link to="/contact" className="btn btn-primary">

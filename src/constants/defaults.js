@@ -11,6 +11,8 @@ export const DEFAULT_PROFILE = {
   bio: 'This is a placeholder biography. Log in to the Admin Dashboard to replace this with your own story, engineering philosophy, and background.',
   careerGoals:
     'Focused on building resilient, human-centered software and leading engineering initiatives that bridge thoughtful design with solid architecture.',
+  careerGoals_bn:
+    'স্থিতিস্থাপক এবং ব্যবহারকারী-বান্ধব সফটওয়্যার তৈরিতে নিবেদিত, যা আধুনিক প্রযুক্তি ও সুন্দর ডিজাইনের সমন্বয় ঘটায়।',
   location: 'San Francisco, CA',
   email: 'hello@example.com',
   phone: '+1 (555) 019-2834',
@@ -39,6 +41,7 @@ export const DEFAULT_SETTINGS = {
   logoImageUrl: '',
   logoIcon: 'Terminal',
   footerText: 'Crafted with care. Powered by React & Cloud Firestore.',
+  footerText_bn: 'যত্নসহকারে নির্মিত। রিঅ্যাক্ট ও ফায়ারবেস দ্বারা চালিত।',
   seoDescription: 'Personal developer portfolio and technical writing.',
   accentColor: '#d97757',
 };
